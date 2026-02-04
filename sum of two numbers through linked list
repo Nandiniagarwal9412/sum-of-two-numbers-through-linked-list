@@ -1,0 +1,68 @@
+/*
+class Node {
+  public:
+    int data;
+    Node* next;
+    Node(int x) {
+        data = x;
+        next = NULL;
+    }
+};
+*/
+
+class Solution {
+    Node*reverse(Node*head){
+        if(head==NULL || head->next==NULL) return head;
+        Node*chotaHead=reverse(head->next);
+        head->next->next=head;
+        head->next=NULL;
+        return chotaHead;
+    }
+    void insertAtTail(Node*&ansHead,Node*&ansTail,int digit){
+        Node*temp=new Node(digit);
+        if(ansHead==NULL){
+        ansHead=temp;
+        ansTail=temp;
+        return;
+        }
+      
+         ansTail->next=temp;
+         ansTail=temp;
+      
+    }
+    Node*sum(Node*list1,Node*list2){
+       int carry=0;
+       Node*ansHead=NULL;
+       Node*ansTail=NULL;
+       while(list1!=NULL || list2!=NULL || carry!=0){
+           int val1=0;
+           if(list1!=NULL)
+           val1=list1->data;
+           int val2=0;
+           if(list2!=NULL)
+           val2=list2->data;
+           int sum=carry+val1+val2;
+           int digit=sum%10;
+           insertAtTail(ansHead,ansTail,digit);
+           carry=sum/10;
+           if(list1!=NULL){
+               list1=list1->next;
+           }
+           if(list2!=NULL){
+               list2=list2->next;
+           }
+       }
+       return ansHead;
+    }
+  public:
+    Node* addTwoLists(Node* head1, Node* head2) {
+      Node*list1=reverse(head1);
+      Node*list2=reverse(head2);
+      Node*ans=sum(list1,list2);
+      ans=reverse(ans);
+      while(ans!=NULL && ans->data==0 && ans->next!=NULL){
+          ans=ans->next;
+      }
+      return ans;
+      }
+};
